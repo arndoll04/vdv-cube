@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VDV RENOVATION – ремонт квартир и домов</title>
+<meta name="description" content="Внутренний ремонт квартир и домов в {{город}}: полный ремонт или отдельные работы.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#565264">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3l12 6.5v13L16 29 4 22.500V9.500z' fill='%23ccb7ae'/%3E%3Cpath d='M16 16l12-6.500v13L16 29z' fill='%23a6808c'/%3E%3Cpath d='M16 16L4 9.500v13L16 29z' fill='%23565264'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="bar">
+  <a class="bar__name" href="#hero">VDV RENOVATION</a>
+  <nav class="bar__nav" aria-label="Разделы">
+    <a href="#sloi">Что под отделкой</a>
+    <a href="#otdelka">Выбрать отделку</a>
+    <a href="#uslugi">Что можно заказать</a>
+  </nav>
+  <p class="bar__draft">Черновик. Картинки – пример, не работы компании</p>
+</header>
+
+<main id="main">
+
+  <!-- 1 · БОЛЬШОЙ КУБ: список комнат крутит куб и меняет цвет страницы -->
+  <section class="hero" id="hero">
+    <h1 class="hero__title">Ремонт квартир и&nbsp;домов в&nbsp;{{город}}</h1>
+
+    <div class="hero__list" id="roomList" role="group" aria-label="Выберите комнату"></div>
+
+    <div class="hero__stage">
+      <button class="cube" id="heroCube" type="button" aria-label="Открыть комнату">
+        <span class="cube__tilt">
+          <span class="cube__box" id="heroBox">
+            <span class="cube__face" data-i="0"><img alt=""></span>
+            <span class="cube__face" data-i="1"><img alt=""></span>
+            <span class="cube__face" data-i="2"><img alt=""></span>
+            <span class="cube__face" data-i="3"><img alt=""></span>
+            <span class="cube__side cube__side--l"></span>
+            <span class="cube__side cube__side--r"></span>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="hero__tools">
+      <div class="seg" id="heroMode" role="group" aria-label="Показать комнату">
+        <button type="button" data-mode="before" aria-pressed="false">Было</button>
+        <button type="button" data-mode="after" aria-pressed="true">Стало</button>
+      </div>
+      <button class="btn btn--line" id="heroOpen" type="button">Открыть комнату</button>
+    </div>
+
+    <div class="hero__cta">
+      <p>Выберите комнату, и&nbsp;кубик покажет, какой она может стать.</p>
+      <a class="btn" href="#raschet">Рассчитать ремонт</a>
+    </div>
+    <p class="sr" id="heroLive" aria-live="polite"></p>
+  </section>
+
+  <!-- 2 · СТЕНА СЛОЙ ЗА СЛОЕМ: при прокрутке стена собирается от основы до отделки -->
+  <section class="layers" id="sloi" aria-labelledby="layersTitle">
+    <div class="layers__pin">
+      <div class="layers__copy">
+        <h2 id="layersTitle">Что под отделкой</h2>
+        <p class="layers__lead">Листайте вниз: стена соберётся слой за&nbsp;слоем, от&nbsp;старой основы до&nbsp;отделки.</p>
+        <ol class="layers__steps" id="layerSteps"></ol>
+        <div class="layers__finish" id="layerFinish" role="group" aria-label="Отделка последнего слоя"></div>
+      </div>
+      <div class="layers__stage" aria-hidden="true">
+        <div class="wall3d" id="wall3d"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · ОТДЕЛКА: настоящие фото комнат, точки на стенах и полу открывают образцы материалов -->
+  <section class="finish" id="otdelka" aria-labelledby="finishTitle">
+    <div class="finish__head">
+      <h2 id="finishTitle">Выберите отделку</h2>
+      <p>Нажмите на&nbsp;точку на&nbsp;стене или полу&nbsp;– покажем материал крупно и&nbsp;что можно поставить вместо него.</p>
+    </div>
+    <div class="finish__rooms" id="finishRooms" role="tablist" aria-label="Комната"></div>
+    <div class="finish__body">
+      <div class="finish__photo" id="finishPhoto">
+        <img id="finishImg" alt="" decoding="async">
+        <div class="finish__dots" id="finishDots"></div>
+      </div>
+      <div class="mat" id="mat" aria-live="polite">
+        <p class="mat__kind" id="matKind"></p>
+        <div class="mat__pic" id="matPic"><img id="matImg" alt="" decoding="async"></div>
+        <h3 class="mat__name" id="matName"></h3>
+        <p class="mat__text" id="matText"></p>
+        <div class="mat__opts" id="matOpts" role="group" aria-label="Варианты"></div>
+        <button class="btn" id="matAdd" type="button">Добавить в&nbsp;заявку</button>
+        <p class="mat__status" id="matStatus" role="status"></p>
+      </div>
+    </div>
+    <p class="finish__note">Фото&nbsp;– примеры интерьеров, а&nbsp;не работы компании.</p>
+  </section>
+
+  <!-- 6 · ЧТО МОЖНО ЗАКАЗАТЬ: информация и объёмное стекло, вкладка меняет его форму и цвет -->
+  <section class="info" id="uslugi" aria-labelledby="infoTitle">
+    <canvas class="info__orb" id="orb" aria-hidden="true"></canvas>
+    <div class="info__copy">
+      <h2 id="infoTitle">Весь ремонт или только нужное</h2>
+      <div class="info__tabs" id="infoTabs" role="tablist" aria-label="Где нужен ремонт"></div>
+      <div class="info__panel" id="infoPanel" role="tabpanel" tabindex="0">
+        <p class="info__lead" id="infoLead"></p>
+        <ul id="infoList"></ul>
+        <a class="btn" id="infoCalc" href="#raschet">Рассчитать ремонт</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · ЗАЯВКА: отметить нужное, сообщение складывается само -->
+  <section class="order" id="raschet" aria-labelledby="orderTitle">
+    <form class="order__form" id="orderForm">
+      <h2 id="orderTitle">Отметьте, что вам нужно</h2>
+      <fieldset class="chips"><legend>Где ремонт</legend><div id="fPlace"></div></fieldset>
+      <fieldset class="chips"><legend>Комнаты</legend><div id="fRooms"></div></fieldset>
+      <fieldset class="works"><legend>Работы</legend><div id="fWorks"></div></fieldset>
+      <p class="order__note">Уточните цену и&nbsp;спросите, входят ли в&nbsp;неё материалы.</p>
+    </form>
+    <aside class="order__side">
+      <div class="msg">
+        <h3>Ваше сообщение</h3>
+        <p id="orderText" aria-live="polite"></p>
+      </div>
+      <a class="btn btn--big" id="orderSend" href="{{ссылка-расчёта}}">Рассчитать ремонт</a>
+      <p class="order__status" id="orderStatus" role="status"></p>
+      <p class="order__contact"><a href="tel:{{телефон}}">{{телефон}}</a><span>{{адрес}}, {{город}}</span></p>
+    </aside>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>VDV RENOVATION, {{юрлицо}}</span>
+  <span>Внутренний ремонт квартир, домов и&nbsp;офисов</span>
+</footer>
+
+<!-- Просмотр комнаты -->
+<dialog class="view" id="view" aria-labelledby="viewTitle">
+  <div class="view__pic" id="viewPic">
+    <img class="view__img" id="viewAfter" alt="">
+    <img class="view__img view__img--before" id="viewBefore" alt="">
+    <span class="view__line" aria-hidden="true"></span>
+    <span class="tag tag--l" id="viewTagL">Было</span>
+    <span class="tag tag--r" id="viewTagR">Стало</span>
+    <input class="view__range" id="viewRange" type="range" min="0" max="100" value="50" aria-label="Сравнить, как было и как стало">
+  </div>
+  <div class="view__body">
+    <h2 id="viewTitle"></h2>
+    <ul id="viewWorks"></ul>
+    <p class="view__note">Пример интерьера, а&nbsp;не работа компании. Мебель и&nbsp;техника&nbsp;– для примера.</p>
+    <div class="view__acts">
+      <button class="btn" id="viewCalc" type="button">Рассчитать ремонт</button>
+      <button class="btn btn--line" id="viewNext" type="button">Следующая комната</button>
+    </div>
+  </div>
+  <button class="round view__close" id="viewClose" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<noscript><p class="noscript">Чтобы куб, слои стены и&nbsp;образцы отделки работали, включите JavaScript в&nbsp;браузере.</p></noscript>
+<script src="art.js"></script>
+<script src="app.js"></script>
+<script src="glass.js"></script>
+</body>
+</html>
